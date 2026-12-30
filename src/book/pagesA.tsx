@@ -3,59 +3,25 @@ import { AppCtx, Bars, Callout, Count, Donut, Fig, Icon, Kick, Page, PL, Pull, S
 import { CHAPTERS, PAGES, fa, pageNo, TOTAL } from "./meta";
 
 /* ============ 1. COVER ============ */
-const STARS = [[8, 6], [20, 14], [34, 5], [52, 11], [67, 4], [80, 13], [91, 7], [14, 24], [45, 22], [72, 25], [88, 29], [5, 33]];
+import bookCover from "../assets/book-cover.png";
+
 export function Cover() {
   return (
     <Page id="cover" variant="cover">
-      <div className="hero" style={{ display: "flex", flexDirection: "column", alignItems: "center", padding: "34mm 16mm 0" }}>
-        {STARS.map(([x, y], i) => (
-          <span key={i} className="twinkle" style={{ right: `${x}%`, top: `${y}%`, animationDelay: `${i * 0.35}s` }}>
-            <Icon name="star" size={8 + (i % 3) * 5} stroke={1.5} />
-          </span>
-        ))}
-        <div className="rv" style={{ ...d(0), display: "flex", alignItems: "center", gap: 12, color: "#f3d98a", fontWeight: 800, fontSize: 19, letterSpacing: 0, marginTop: 6 }}>
-          <span style={{ width: 70, height: 2, background: "linear-gradient(90deg,transparent,#f3d98a)" }} />
-          <Icon name="camera" size={22} anim="pulse" /> کتاب مستند
-          <span style={{ width: 70, height: 2, background: "linear-gradient(270deg,transparent,#f3d98a)" }} />
-        </div>
-        <h1 className="cover-title gold-text rv" style={{ ...d(2), marginTop: 26 }}>سردار دل‌ها</h1>
-        <p className="rv" style={{ ...d(4), textAlign: "center", fontSize: 23, lineHeight: 1.9, maxWidth: 560, color: "rgba(255,255,255,.92)", margin: "8px 0 0", fontWeight: 500 }}>
-          روایت یک مستندساز از زندگی، میدان‌ها و میراثِ
-          <br /><b style={{ color: "#f3d98a", fontWeight: 900 }}>حاج قاسم سلیمانی</b>
-        </p>
-
-        <svg viewBox="0 0 794 560" width="794" style={{ position: "absolute", bottom: 0, right: 0, left: 0 }} aria-hidden="true">
-          <defs>
-            <radialGradient id="sunG" cx="50%" cy="45%" r="60%"><stop offset="0" stopColor="#fff3c4" /><stop offset="1" stopColor="#d49a22" /></radialGradient>
-            <linearGradient id="m1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#ffffff" stopOpacity=".22" /><stop offset="1" stopColor="#ffffff" stopOpacity=".04" /></linearGradient>
-            <linearGradient id="m2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#000" stopOpacity=".28" /><stop offset="1" stopColor="#000" stopOpacity=".6" /></linearGradient>
-          </defs>
-          <g style={{ transformOrigin: "397px 270px" }} className="a-spin">
-            {Array.from({ length: 28 }).map((_, i) => {
-              const a = (i / 28) * Math.PI * 2, r1 = 118, r2 = i % 2 ? 160 : 185;
-              return <line key={i} x1={397 + Math.cos(a) * r1} y1={270 + Math.sin(a) * r1} x2={397 + Math.cos(a) * r2} y2={270 + Math.sin(a) * r2} stroke="#f3d98a" strokeOpacity=".55" strokeWidth="3" strokeLinecap="round" />;
-            })}
-          </g>
-          <circle cx="397" cy="270" r="98" fill="url(#sunG)" />
-          <circle cx="397" cy="270" r="98" fill="none" stroke="#fff3c4" strokeOpacity=".6" strokeWidth="3" />
-          <g className="a-pulse" style={{ transformOrigin: "397px 272px" }}>
-            <g transform="translate(367,242) scale(2.5)" fill="#fff" stroke="#8a5a0b" strokeWidth=".8">
-              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-            </g>
-          </g>
-          <path d="M0 400 L110 300 L210 360 L330 250 L450 350 L560 280 L680 360 L794 300 L794 560 L0 560Z" fill="url(#m1)" />
-          <path d="M0 450 L130 370 L260 430 L380 340 L500 430 L640 360 L794 440 L794 560 L0 560Z" fill="url(#m2)" opacity=".75" />
-          <path d="M0 500 L150 440 L300 490 L440 430 L600 490 L720 450 L794 480 L794 560 L0 560Z" fill="#000" opacity=".5" />
-          <path className="flowline" d="M30 520 C 200 500, 330 530, 480 508 S 700 500, 770 515" fill="none" stroke="#7fe0ff" strokeOpacity=".75" strokeWidth="3" strokeLinecap="round" />
-          {[110, 260, 410, 560, 700].map((x, i) => <circle key={i} cx={x} cy={514 - (i % 2) * 6} r="5" fill="#fff3c4" className="twinkle" style={{ animationDelay: `${i * 0.4}s` }} />)}
-        </svg>
-
-        <div className="rv" style={{ ...d(6), position: "absolute", bottom: "27mm", display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center" }}>
-          {["متن و روایت", "نمودار و جدول", "اینفوگرافیک", "واژه‌نامه"].map((t) => (
-            <span key={t} style={{ padding: "5px 15px", borderRadius: 99, background: "rgba(0,0,0,.35)", border: "1px solid rgba(255,255,255,.3)", fontSize: 15, fontWeight: 700 }}>{t}</span>
-          ))}
-        </div>
-      </div>
+      <img
+        src={bookCover}
+        alt=""
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          objectPosition: "center",
+          display: "block",
+        }}
+      />
     </Page>
   );
 }
