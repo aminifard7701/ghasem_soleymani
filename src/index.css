@@ -1,12 +1,6 @@
 @import "tailwindcss";
 
-@font-face {
-  font-family: "VazirBook";
-  src: url("./assets/Vazirmatn.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: block;
-}
+@import "vazirmatn/Vazirmatn-font-face.css";
 
 /* ============ THEMES ============ */
 html[data-theme="light"] {
@@ -39,7 +33,7 @@ html[data-theme="forest"] {
 html { direction: rtl; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
-  font-family: "VazirBook", "Vazirmatn", Tahoma, sans-serif;
+ font-family: "Vazirmatn", Tahoma, sans-serif;
   font-feature-settings: "ss01"; transition: background .4s;
 }
 svg.ic { display: inline-block; flex: none; vertical-align: middle; }
@@ -301,6 +295,10 @@ button { font-family: inherit; cursor: pointer; }
     --paper: #fffdf8; --paper2: #f6f1e4; --ink: #1d2433; --soft: #566070; --acc: #0f6b57; --acc2: #b8861b; --acc3: #b6452c;
     --line: rgba(29,36,51,.18); --card: #f3eee0; --hero-a: #083d33; --hero-b: #0f6b57;
   }
+  .sheet.cover .folio,
+.sheet.cover .runhead {
+  display: none !important;
+}
   * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
   .no-print, .toolbar, .drawer, .drawer-back, .toast, .fab, .pop { display: none !important; }
   .book { display: block !important; zoom: 1 !important; padding: 0 !important; gap: 0 !important; }
