@@ -316,3 +316,6 @@ button { font-family: inherit; cursor: pointer; }
   h2, h3, table, figure, .callout, .card, .fig, .tl-i, .gl { break-inside: avoid; page-break-inside: avoid; }
   h2, h3 { break-after: avoid; page-break-after: avoid; }
 }
+.sheet.cover .folio {
+  display: none !important;
+}
